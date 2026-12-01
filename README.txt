@@ -1,3 +1,5 @@
+V63 update: visible competition timer synchronized with server elapsed time; freezes on return to car, before journey report. Server confirms final whole-second time. Header cumulative distance removed; individual edge weights and post-submission route feedback retained. Journey report restyled. Upload all five files together.
+
 GO SHOPPING! V62 — ONLINE COMPETITION
 
 Requires Python 3 (no third-party packages). Extract the entire ZIP.

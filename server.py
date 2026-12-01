@@ -43,7 +43,8 @@ class Handler(SimpleHTTPRequestHandler):
   elif a=='result':
    c=d['correct'];dist=d['distance']
    if r['phase']!='started' or p['left'] or type(c)!=int or not 0<=c<=6 or not isinstance(dist,(int,float)) or not math.isfinite(dist) or dist<0: raise ValueError('Invalid result.')
-   if p['result'] is None:p['result']={'correct':c,'distance':round(dist,6),'seconds':p.get('elapsed',int(time.monotonic()-r['started_at']))}
+   if 'elapsed' not in p:raise ValueError('Finish the shopping journey before submitting the report.')
+   if p['result'] is None:p['result']={'correct':c,'distance':round(dist,6),'seconds':p['elapsed']}
   elif a=='leave':
    if r['phase']=='waiting':
     r['players'].remove(p)
@@ -57,6 +58,6 @@ class Handler(SimpleHTTPRequestHandler):
   for i,p in enumerate(scores,1):
    key=(p['result']['correct'],p['result']['distance'],p['result']['seconds']);rank=i if key!=prev else rank;ranks[p['token']]=rank;prev=key
   ordered=scores+[p for p in r['players'] if not p['result']]
-  return {'size':r['size'],'phase':r['phase'],'targets':r['targets'] if r['phase']=='started' else [],'isHost':me['host'],'players':[{**{k:p[k] for k in ('name','host','result','left')},'rank':ranks.get(p['token'])} for p in ordered]}
+  return {'size':r['size'],'phase':r['phase'],'targets':r['targets'] if r['phase']=='started' else [],'isHost':me['host'],'elapsed_ms':int((time.monotonic()-r['started_at'])*1000) if r['phase']=='started' else None,'my_finished_seconds':me.get('elapsed'),'players':[{**{k:p[k] for k in ('name','host','result','left')},'rank':ranks.get(p['token']),'finished_seconds':p.get('elapsed')} for p in ordered]}
 if __name__=='__main__':
  port=int(os.environ.get('PORT','8080'));print(f'GO SHOPPING! server on port {port}',flush=True);ThreadingHTTPServer(('0.0.0.0',port),partial(Handler,directory=str(root))).serve_forever()
