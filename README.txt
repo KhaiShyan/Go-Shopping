@@ -23,3 +23,12 @@ RULES
 All players receive the same six products and the same item-linked questions. First-attempt correct answers rank first; total actual travel distance breaks ties. Equal scores and distances (to six decimal places) are broken by elapsed time in whole seconds. Time runs from host start to server receipt of the finish event (return to car); this includes instruction reading and network delay. Equal scores, distances and seconds share a rank. If the finish request fails, the server uses result submission time. Rankings update as players submit their final report. Players who explicitly leave before submitting are excluded. Do not close or reload the game during a competition. Abrupt disconnections may leave a room waiting. This is a trusted classroom prototype: results are calculated by the browser and submitted to the server, not independently verified against all game actions. No anti-cheat guarantee.
 
 Relax Mode still works when opening index.html directly, but online Competition Mode needs the server.
+
+
+V64 PHASE 1
+- Competition-only elapsed timer; stops on valid Journey Report submission.
+- Header shows item and correct counts, not cumulative distance.
+- Bata interior replaced using supplied art.
+- Journey Report and separate Journey Review / Six Questions Review use purple-gold styling and supplied reference banner artwork.
+- Phase 2 (50 PDF questions, clues, transport facts, unique random assignment) and Phase 3 (synchronized final Win/Lose podium, distance difference ranking display) are intentionally not implemented yet.
+- Server and free deployment configuration unchanged.
