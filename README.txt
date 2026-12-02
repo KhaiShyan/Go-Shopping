@@ -1,3 +1,6 @@
+GO SHOPPING! V64.1 — corrected phase 1
+Competition timer only; results shown after all active players submit. Ranking: first-attempt correct, smallest distance difference, then time. Difference compares entered distance with rounded actual recorded distance. Review retains actual and shortest routes. Bata interior supplied art. Existing question bank unchanged; phase 2 pending. Render free configuration unchanged.
+
 V63 update: visible competition timer synchronized with server elapsed time; freezes on return to car, before journey report. Server confirms final whole-second time. Header cumulative distance removed; individual edge weights and post-submission route feedback retained. Journey report restyled. Upload all five files together.
 
 GO SHOPPING! V62 — ONLINE COMPETITION
@@ -25,10 +28,10 @@ All players receive the same six products and the same item-linked questions. Fi
 Relax Mode still works when opening index.html directly, but online Competition Mode needs the server.
 
 
-V64 PHASE 1
-- Competition-only elapsed timer; stops on valid Journey Report submission.
-- Header shows item and correct counts, not cumulative distance.
-- Bata interior replaced using supplied art.
-- Journey Report and separate Journey Review / Six Questions Review use purple-gold styling and supplied reference banner artwork.
-- Phase 2 (50 PDF questions, clues, transport facts, unique random assignment) and Phase 3 (synchronized final Win/Lose podium, distance difference ranking display) are intentionally not implemented yet.
-- Server and free deployment configuration unchanged.
+
+V64.2 VISUAL POLISH
+- Illustrated win/lose banners, glossy medals, live podium and distance difference leaderboard.
+- Six-question review uses actual product images and clear green/red first-attempt badges, numbered navigation and existing review/main menu buttons.
+- Journey Review uses illustrated banner and highlighted distance feedback.
+- Timer, Bata interior, backend rules and free Render configuration retained from V64.1.
+- Browser DOM tests used prepared sample results and recorded answers, not a complete live online match. Phase 2 PDF question bank is not yet installed.
